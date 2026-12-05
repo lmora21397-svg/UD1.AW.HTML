@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasca 3 - Exercici 6</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        ol {
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: purple;
+        }
+
+        .titol {
+            text-align: center;
+            width: 505px;
+            margin-bottom: 0;
+        }
+
+        .taula {
+            width: 505px;
+            height: 270px;
+            display: grid;
+            grid-template-columns: 38% 29% 33%;
+            grid-template-rows: 32px 32px 61px 62px 63px 16px;
+            border: 2px ridge #cccccc;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .cel {
+            border: 1px solid #cccccc;
+            box-sizing: border-box;
+            padding: 2px;
+        }
+
+        .blau {
+            background-color: blue;
+            grid-column: 1;
+            grid-row: 1 / 4;
+        }
+
+        .groc {
+            background-color: yellow;
+            grid-column: 1;
+            grid-row: 4 / 6;
+        }
+
+        .vermell {
+            background-color: red;
+            grid-column: 2 / 4;
+            grid-row: 1;
+            text-align: left;
+        }
+
+        .gris {
+            background-color: #999999;
+            grid-column: 2 / 4;
+            grid-row: 2;
+            text-align: right;
+        }
+
+        .rosa {
+            background-color: #ff0055;
+            grid-column: 2;
+            grid-row: 3 / 5;
+            text-align: left;
+        }
+
+        .verd {
+            background-color: #00e83b;
+            grid-column: 3;
+            grid-row: 3 / 5;
+            display: flex;
+            align-items: flex-end;
+            text-align: left;
+        }
+
+        .lila {
+            background-color: #5900ff;
+            grid-column: 2 / 4;
+            grid-row: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .peu {
+            background-color: #cccccc;
+            grid-column: 1 / 4;
+            grid-row: 6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Menú</h1>
+
+    <ol>
+        <li><a href="#estructura">Taula A. Estructura</a></li>
+        <li><a href="#resultat">Taula B. Resultat</a></li>
+        <li><a href="#objecte">Objecte Insertat</a></li>
+    </ol>
+
+    <p class="titol" id="estructura">Taula A. Estructura</p>
+
+    <div class="taula" id="resultat">
+
+        <div class="cel blau">
+            Aquí va el resultat
+        </div>
+
+        <div class="cel groc">
+            Inserirem un altre taula
+        </div>
+
+        <div class="cel vermell">
+            Aquí provar alguns estils de lletres
+        </div>
+
+        <div class="cel gris">
+            Aquí provar tots els tipus d'enllaços
+        </div>
+
+        <div class="cel rosa">
+            Exemple de llistes ordenades
+        </div>
+
+        <div class="cel verd">
+            Exemple de llistes desordenades
+        </div>
+
+        <div class="cel lila" id="objecte">
+            Inserirem una imatge
+        </div>
+
+        <div class="cel peu">
+            Aquí hi anirà el codi font
+        </div>
+
+    </div>
+
+</body>
+</html>
