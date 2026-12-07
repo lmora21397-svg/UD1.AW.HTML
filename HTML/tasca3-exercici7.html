@@ -1,795 +1,554 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<<<<<<< HEAD
 <meta charset="UTF-8">
-<title>Tasca 3 - Exercici 7</title>
+<title>Taula B. Resultat</title>
 
 <style>
 body {
+    font-family: "Times New Roman", serif;
     margin: 8px;
-    font-family: "Times New Roman", Times, serif;
 }
 
-.pagina {
-    width: 530px;
-    border: 1px solid #999;
-    border-spacing: 2px;
-    table-layout: fixed;
-    font-size: 11px;
-}
-
-.pagina td {
-    padding: 0;
-}
-
-.pagina col.esquerra { width: 31%; }
-.pagina col.dreta { width: 69%; }
-
-.titol-pagina {
-    height: 17px;
+.titol {
+    width: 760px;
     text-align: center;
-    font-size: 11px;
-    background: white;
+    font-size: 13px;
+    margin-bottom: 2px;
 }
 
-.col-esquerra,
-.col-dreta {
-    vertical-align: top;
-}
-
-.columna-esquerra {
+.taula {
+    width: 760px;
+    height: 430px;
     display: grid;
-    grid-template-rows: 150px 106px;
+    grid-template-rows: 373fr 47fr;
     gap: 2px;
+    padding: 2px;
+    box-sizing: border-box;
+    border: 2px solid #999;
+    background-color: #ccc;
+    overflow: hidden;
+    font-size: 13px;
 }
 
-.columna-dreta {
+.contingut {
     display: grid;
-    grid-template-rows: 50px 35px 102px 67px;
+    grid-template-columns: 31.3% minmax(0, 1fr);
     gap: 2px;
+    min-height: 0;
+    min-width: 0;
+}
+
+.esquerra {
+    display: grid;
+    grid-template-rows: 216fr 155fr;
+    gap: 2px;
+    min-height: 0;
+    min-width: 0;
+}
+
+.dreta {
+    display: grid;
+    grid-template-rows: 71fr 52fr 147fr 97fr;
+    gap: 2px;
+    min-height: 0;
+    min-width: 0;
 }
 
 /* FORMULARI */
-
 .formulari {
-    height: 150px;
-    background: blue;
-    text-align: center;
+    background-color: blue;
+    position: relative;
+    box-sizing: border-box;
     overflow: hidden;
+    font-family: "Times New Roman", serif;
+    font-size: 9px;
 }
 
-.formulari h2 {
-    font-size: 15px;
-    margin: 2px 0 4px;
+.formulari h3 {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
 }
 
 .formulari form {
-    font-size: 9px;
-    line-height: 13px;
-}
-
-.fila {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 13px;
-    gap: 2px;
-}
-
-.fila label {
-    min-width: 24px;
-    text-align: right;
-}
-
-.formulari input[type="text"],
-.formulari input[type="password"] {
-    width: 55px;
-    height: 14px;
-}
-
-.fila-textarea {
-    height: 40px;
-}
-
-.fila-textarea textarea {
-    width: 66px;
-    height: 38px;
-    resize: none;
-}
-
-.opcions,
-.data,
-.botons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    height: 13px;
-    white-space: nowrap;
-}
-
-.opcions span,
-.data span {
-    display: inline-flex;
-    align-items: center;
-}
-
-.formulari input[type="checkbox"],
-.formulari input[type="radio"] {
-    width: 11px;
-    height: 11px;
-}
-
-.edat {
-    text-align: center;
-    height: 15px;
-}
-
-.edat select {
-    font-size: 9px;
-}
-
-.botons input {
-    font-size: 10px;
-}
-
-/* TAULA GROGA */
-
-.groc {
-    height: 106px;
-    background: yellow;
-    text-align: center;
-    overflow: hidden;
-}
-
-.groc h2 {
-    font-size: 13px;
-    margin: 2px 0 8px;
-}
-
-.subtitol-taula {
-    font-size: 14px;
-    line-height: 14px;
-}
-
-.taula-prova {
-    width: 52px;
-    height: 41px;
-    margin: auto;
-    border-collapse: collapse;
-    font-size: 11px;
-    text-align: left;
-}
-
-.taula-prova td {
-    border: 1px solid #333;
-    padding: 0 1px;
-    height: 13px;
-}
-
-.taula-hi {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.taula-hi td {
-    border: 0;
-}
-
-/* VERMELL */
-
-.vermell {
-    height: 50px;
-    background: red;
-    padding: 1px 3px;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-.vermell h2 {
-    font-size: 15px;
-    margin: 0 0 2px;
-}
-
-.mostres {
-    font-size: 9px;
-    line-height: 13px;
-    white-space: nowrap;
-}
-
-/* ENLLAÇOS */
-
-.enllacos {
-    height: 35px;
-    background: gray;
-    text-align: center;
-    overflow: hidden;
-}
-
-.enllacos h2 {
-    font-size: 15px;
+    position: absolute;
+    inset: 0;
     margin: 0;
 }
 
-.enllacos .links {
+.formulari .fila {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 18px;
+}
+
+.formulari .fila label {
+    position: absolute;
+    left: 18%;
+    width: 22%;
+    text-align: right;
+}
+
+.formulari .fila input {
+    position: absolute;
+    width: 34%;
+    height: 17px;
+    box-sizing: border-box;
+}
+
+.formulari .nom {
+    top: 40px;
+}
+
+.formulari .nom input {
+    left: 41%;
+}
+
+.formulari .url {
+    top: 59px;
+}
+
+.formulari .url input {
+    left: 37%;
+}
+
+.formulari .comentaris {
+    top: 78px;
+    height: 47px;
+}
+
+.formulari .comentaris label {
+    left: 5%;
+    width: 35%;
+}
+
+.formulari .comentaris textarea {
+    position: absolute;
+    left: 42%;
+    width: 34%;
+    height: 44px;
+    box-sizing: border-box;
+}
+
+.formulari .opcions {
+    position: absolute;
+    top: 120px;
+    left: 25%;
+    width: 72%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 9px;
+}
+
+.formulari .opcions input {
+    width: 13px;
+    height: 13px;
+    margin: 0 3px 0 0;
+    accent-color: #ff6b25;
+}
+
+.formulari .opcions label {
+    margin-right: 10px;
+}
+
+.formulari .radios {
+    position: absolute;
+    top: 143px;
+    left: 30%;
+    width: 65%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 9px;
+}
+
+.formulari .radios input {
+    width: 13px;
+    height: 13px;
+    margin: 0 3px 0 0;
+    accent-color: #ff6b25;
+}
+
+.formulari .radios label {
+    margin-right: 10px;
+}
+
+.formulari .desplegable {
+    position: absolute;
+    top: 160px;
+    left: 31%;
+}
+
+.formulari .desplegable select {
+    font-family: "Times New Roman", serif;
     font-size: 11px;
+    height: 19px;
+}
+
+.formulari .botons {
+    position: absolute;
+    top: 181px;
+    left: 31%;
+    white-space: nowrap;
+}
+
+.formulari .botons input {
+    font-family: "Times New Roman", serif;
+    font-size: 11px;
+    padding: 1px 5px;
+}
+
+/* TAULA PETITA */
+.taula-petita {
+    background-color: yellow;
+    text-align: center;
+    padding: 0 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.taula-petita h3 {
+    margin: 0 0 9px;
+    font-size: 18.7px;
+    line-height: 17.6px;
+}
+
+.taula-petita table {
+    border: 2px solid;
+    border-color: #ffff99 #8a7f10 #8a7f10 #ffff99;
+    border-spacing: 2px;
+    margin: 4px auto 0;
+    font-family: "Times New Roman", serif;
+    font-size: 11px;
+}
+
+.taula-petita caption {
+    font-size: 15.5px;
+    line-height: 14px;
+    margin-bottom: 2px;
+}
+
+.taula-petita td {
+    border: 1px solid;
+    border-color: #b5a420 #ffff99 #ffff99 #b5a420;
+    min-width: 8px;
+    height: 12px;
+    padding: 1px 2px;
+    text-align: left;
+}
+
+/* ESTILS DE LLETRES */
+.lletres {
+    background-color: red;
+    padding: 0 3px 2px;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.lletres h3 {
+    margin: 0 0 12px;
+    font-size: 1.17em;
+    line-height: 17.6px;
+}
+
+.lletres p {
+    margin: 0;
+    line-height: 19px;
+    font-size: 15.8px;
+}
+
+.lletres q {
+    quotes: "\201C" "\201D";
+}
+
+/* ENLLAÇOS */
+.enllacos {
+    background-color: #808080;
+    padding: 0 3px 2px;
+    overflow: hidden;
+    font-size: 16px;
+    text-align: right;
+}
+
+.enllacos h3 {
+    margin: 0 0 11px;
+    line-height: 17.6px;
+    font-size: 1.17em;
+}
+
+.enllacos p {
+    margin: 0;
     white-space: nowrap;
 }
 
 .enllacos a {
-    color: #333399;
+    color: #0000ee;
+}
+
+.enllacos a.visitat {
+    color: #551a8b;
 }
 
 /* LLISTES */
-
 .llistes {
     display: grid;
-    grid-template-columns: 48% 52%;
+    grid-template-columns: 150fr 166fr;
     gap: 2px;
-    height: 102px;
-}
-
-.ordenada,
-.desordenada {
-    padding: 0 3px;
-    overflow: hidden;
-    box-sizing: border-box;
+    min-height: 0;
 }
 
 .ordenada {
-    background: #f50055;
+    background-color: #ff0055;
+    padding: 0 3px 2px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 15px;
 }
 
 .desordenada {
-    background: #00ed50;
-}
-
-.llistes h2 {
-    font-size: 14px;
-    margin: 1px 0 5px;
-    text-align: center;
-    white-space: nowrap;
-}
-
-.llistes ol,
-.llistes ul {
-    margin: 0;
-    padding-left: 22px;
-    font-size: 11px;
-    line-height: 13px;
-}
-
-/* IMATGE MORADA */
-
-.morado {
-    height: 67px;
-    background: #6500ed;
-    text-align: center;
+    background-color: #00ff55;
+    padding: 0 3px 2px;
     overflow: hidden;
+    font-size: 16px;
+    line-height: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
 
-.morado h2 {
-    font-size: 15px;
-    margin: 1px 0;
-}
-
-/* IMATGE INCORPORADA */
-
-.imatge {
-    display: block;
-    width: 110px;
-    height: 43px;
-    margin: 0 auto;
-}
-
-/* PEU */
-
-.peu {
-    height: 31px;
-    background: #b4c7d8;
+.ordenada h3,
+.desordenada h3 {
     text-align: center;
+    font-size: 18.7px;
+    line-height: 17.6px;
+    margin: 0 0 16px;
 }
 
-.peu h2 {
-    font-size: 15px;
-    margin: 1px 0 5px;
+.ordenada ol,
+.desordenada ul {
+    margin: 0 0 16px;
+    padding-left: 40px;
 }
 
-.peu code {
+/* IMATGE */
+.imatge {
+    background-color: #5500ff;
+    text-align: center;
+    padding: 0 3px 2px;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.imatge h3 {
+    margin: 0 0 15px;
+    font-size: 18.7px;
+    line-height: 17.6px;
+}
+
+.imatge-objecte {
+    width: 156px;
+    height: 100px;
+    margin: 0 auto;
+    background:
+        radial-gradient(circle at 20% 30%, #6b3a45 0 1px, transparent 2px) 0 0 / 14px 11px,
+        radial-gradient(circle at 70% 60%, #555 0 1px, transparent 2px) 0 0 / 17px 13px,
+        #2d2d2d;
+}
+
+/* CODI FONT */
+.peu {
+    background-color: #aabbcb;
+    text-align: center;
+    padding: 0 3px 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.peu h3 {
+    margin: 0;
+    font-size: 18.7px;
+    line-height: 17.6px;
+}
+
+.peu p {
+    font-family: "Courier New", monospace;
     font-size: 9px;
+    line-height: 11px;
+    margin: 15px 0 0;
     white-space: nowrap;
 }
 </style>
-=======
-    <meta charset="UTF-8">
-    <title>Taula B. Resultat</title>
-
-    <style>
-        body {
-            font-family: "Times New Roman", serif;
-        }
-
-        .barra {
-            background-color: #eee9df;
-            height: 20px;
-            margin: 10px 40px;
-            color: gray;
-            font-size: 12px;
-        }
-
-        .contenidor {
-            width: 1100px;
-            margin: auto;
-        }
-
-        table {
-            border: 2px solid #aaa;
-            border-spacing: 3px;
-            width: 100%;
-        }
-
-        td {
-            border: 1px solid white;
-            padding: 5px;
-        }
-
-        .formulari {
-            background-color: blue;
-            width: 30%;
-            text-align: center;
-            height: 290px;
-        }
-
-        .taula-groga {
-            background-color: yellow;
-            text-align: center;
-            height: 200px;
-        }
-
-        .vermell {
-            background-color: red;
-            height: 90px;
-        }
-
-        .gris {
-            background-color: gray;
-            text-align: right;
-            height: 55px;
-        }
-
-        .rosa {
-            background-color: #ff0055;
-            width: 45%;
-            height: 190px;
-        }
-
-        .verd {
-            background-color: #00ee55;
-            height: 190px;
-        }
-
-        .lila {
-            background-color: #5500ff;
-            text-align: center;
-            height: 130px;
-        }
-
-        .baix {
-            background-color: #aabbcc;
-            text-align: center;
-            height: 60px;
-        }
-
-        .petita {
-            font-size: 12px;
-        }
-
-        input, select {
-            margin: 2px;
-        }
-    </style>
->>>>>>> b27090d8f3ffe73f8da0ab9988924fb0d37fa26b
 </head>
 
 <body>
 
-<<<<<<< HEAD
-<table class="pagina">
+<div class="titol">Taula B. Resultat</div>
 
-<colgroup>
-    <col class="esquerra">
-    <col class="dreta">
-</colgroup>
+<div class="taula">
 
-<!-- TITOL -->
+    <div class="contingut">
 
-<tr>
-    <td class="titol-pagina" colspan="2">
-        Taula B. Resultat
-    </td>
-</tr>
+        <div class="esquerra">
 
-<tr>
+            <!-- FORMULARI -->
+            <div class="formulari">
+                <h3>Formulari</h3>
 
-<!-- COLUMNA ESQUERRA -->
+                <form name="fl" onsubmit="return comprovar()">
 
-<td class="col-esquerra">
+                    <div class="fila nom">
+                        <label for="nom">Nom:</label>
+                        <input type="text" id="nom" name="nom">
+                    </div>
 
-<div class="columna-esquerra">
+                    <div class="fila url">
+                        <label for="url">URL:</label>
+                        <input type="text" id="url" name="url">
+                    </div>
 
-<!-- FORMULARI BLAU -->
+                    <div class="fila comentaris">
+                        <label for="comentaris">Comentaris:</label>
+                        <textarea id="comentaris" name="comentaris"></textarea>
+                    </div>
 
-<div class="formulari">
+                    <div class="opcions">
+                        <input type="checkbox" id="opcio1" name="opcio1" checked>
+                        <label for="opcio1">Opció 1</label>
 
-<h2>Formulari</h2>
+                        <input type="checkbox" id="opcio2" name="opcio2">
+                        <label for="opcio2">Opció 2</label>
+                    </div>
 
-<form name="f1">
+                    <div class="radios">
+                        <input type="radio" id="home" name="sexe">
+                        <label for="home">Home</label>
 
-<div class="fila">
-<label for="nom">Nom:</label>
-<input id="nom" type="text">
-</div>
+                        <input type="radio" id="dona" name="sexe" checked>
+                        <label for="dona">Dona</label>
+                    </div>
 
-<div class="fila">
-<label for="contrasenya">P:</label>
-<input id="contrasenya" type="password">
-</div>
+                    <div class="desplegable">
+                        <select name="edat">
+                            <option>Entre 16 i 20</option>
+                        </select>
+                    </div>
 
-<div class="fila fila-textarea">
-<label for="sug">Sug:</label>
-<textarea id="sug"></textarea>
-</div>
+                    <div class="botons">
+                        <input type="submit" value="Enviar">
+                        <input type="reset" value="Borrar">
+                    </div>
 
-<div class="opcions">
-<span>Professor <input type="checkbox" checked></span>
-<span>Estudiant <input type="checkbox"></span>
-<span>Treball <input type="checkbox"></span>
-</div>
-
-<div class="data">
-<span>Data i fill:</span>
-<span><input type="radio" name="data"> Sí</span>
-<span><input type="radio" name="data" checked> No</span>
-</div>
-
-<div class="edat">
-Edat:
-<select>
-<option>Entre 16 i 20</option>
-</select>
-</div>
-
-<div class="botons">
-<input type="submit" value="Enviar">
-<input type="reset" value="Borrar">
-</div>
-
-</form>
-</div>
-
-<!-- TAULA GROGA -->
-
-<div class="groc">
-
-<h2>Inserirem un altre taula</h2>
-
-<div class="subtitol-taula">
-Taula<br>Prova
-</div>
-
-<table class="taula-prova">
-
-<tr>
-<td>A</td>
-<td rowspan="2">B</td>
-<td rowspan="2">C</td>
-<td>D</td>
-</tr>
-
-<tr>
-<td>E</td>
-<td>F</td>
-</tr>
-
-<tr>
-<td>
-<table class="taula-hi">
-<tr>
-<td>H</td>
-<td>I</td>
-</tr>
-</table>
-</td>
-<td colspan="2">G</td>
-<td>J</td>
-</tr>
-
-</table>
-</div>
-
-</div>
-
-</td>
-
-<!-- COLUMNA DRETA -->
-
-<td class="col-dreta">
-
-<div class="columna-dreta">
-
-<!-- ZONA VERMELLA -->
-
-<div class="vermell">
-
-<h2>Aquí provar tots els estils de lletres</h2>
-
-<div class="mostres">
-<b>Negreta</b>
-<i>Itàlica</i>
-<u>marcada</u>
-<i>Destacada</i>
-"Entre cometes"
-<small>Lletra petita</small>
-<b>Remarcada</b>
-<del>logo-</del><br>
-<b>i m<sup>2</sup></b>
-</div>
-
-</div>
-
-<!-- ENLLAÇOS -->
-
-<div class="enllacos">
-
-<h2>Aquí provar tots els tipus d'enllaços</h2>
-
-<div class="links">
-<a href="#">Tornar al menu</a> |
-<a href="#">Tornar a la Taula A. Estructura</a> |
-<a href="https://www.google.com">Google</a> |
-<a href="#">Calendari</a>
-</div>
-
-</div>
-
-<!-- LLISTES -->
-
-<div class="llistes">
-
-<div class="ordenada">
-
-<h2>Exemple de llistes ordenades</h2>
-
-<ol>
-<li>Aplicacions Web</li>
-<li>Sistemes operatius en xarxa</li>
-<li>Seguretat</li>
-<li>Bases de dades</li>
-</ol>
-
-</div>
-
-<div class="desordenada">
-
-<h2>Exemple de llistes desordenades</h2>
-
-<ul>
-<li>Aplicacions Web</li>
-<li>Sistemes operatius en xarxa</li>
-<li>Seguretat</li>
-<li>Bases de dades</li>
-</ul>
-
-</div>
-
-</div>
-
-<!-- IMATGE DINS DE LA TAULA -->
-
-<div class="morado">
-
-<h2>Imatge</h2>
-
-<svg class="imatge"
-     xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 220 86">
-
-<rect width="220" height="86" fill="#171717"/>
-
-<g stroke="#777" stroke-width="1">
-<path d="M5 8 H215 M5 18 H200 M5 28 H210
-M5 38 H180 M5 48 H215 M5 58 H195
-M5 68 H210 M5 78 H170"/>
-</g>
-
-<g font-family="monospace" font-size="7">
-<text x="5" y="7" fill="#65baff">HTML DOCUMENT</text>
-<text x="5" y="17" fill="#9cdcfe">&lt;html&gt;</text>
-<text x="12" y="27" fill="#dcdcaa">&lt;head&gt;</text>
-<text x="12" y="37" fill="#ce9178">&lt;title&gt;Web&lt;/title&gt;</text>
-<text x="12" y="47" fill="#9cdcfe">&lt;body&gt;</text>
-<text x="19" y="57" fill="#b5cea8">Table Resultat</text>
-<text x="12" y="67" fill="#9cdcfe">&lt;/body&gt;</text>
-<text x="5" y="77" fill="#9cdcfe">&lt;/html&gt;</text>
-</g>
-
-</svg>
-
-</div>
-
-</div>
-
-</td>
-</tr>
-
-<!-- PEU DE PAGINA -->
-
-<tr>
-
-<td class="peu" colspan="2">
-
-<h2>Aquí hi anirà el codi font</h2>
-
-<code>
-function comprovar(){ if (document.f1.nom.value=="")
-{alert("Això no potser!"); return 0;} }
-</code>
-
-</td>
-
-</tr>
-
-</table>
-
-=======
-<div class="contenidor">
-
-    <div class="barra">
-        ◉ Control A. Web 2010-2011 Taul...　 ✚
-    </div>
-
-    <table>
-        <caption>Taula B. Resultat</caption>
-
-        <tr>
-            <td class="formulari" rowspan="2">
-                <h2>Formulari</h2>
-
-                <form>
-                    Nom:
-                    <input type="text" name="nom"><br>
-
-                    P:
-                    <input type="password" name="contrasenya"><br>
-
-                    SQR:
-                    <textarea name="sqr" rows="3" cols="12"></textarea><br>
-
-                    Professió:
-                    <input type="radio" name="professio" value="estudiant" checked>
-                    Estudiant
-
-                    <input type="radio" name="professio" value="treball">
-                    Treball<br>
-
-                    Estat Civil:
-                    <input type="radio" name="estat" value="si"> Sí
-                    <input type="radio" name="estat" value="no" checked> No<br>
-
-                    Edat:
-                    <select name="edat">
-                        <option>Entre 16 i 20</option>
-                        <option>Entre 21 i 30</option>
-                        <option>Entre 31 i 40</option>
-                    </select><br>
-
-                    <input type="submit" value="Enviar">
-                    <input type="reset" value="Borrar">
                 </form>
-            </td>
+            </div>
 
-            <td class="vermell">
-                <h2>Aquí provar tots els estils de lletres</h2>
+            <!-- TAULA PETITA -->
+            <div class="taula-petita">
+                <h3>Inserirem un altre taula</h3>
 
-                <b>Negreta</b>
-                <i>Itàlica</i>
-                <mark>marcada</mark>
-                <strong>Destacada</strong>
-                <q>Entre comes</q>
-                <small>Lletra petita</small>
-                <b>Remarcada</b>
-                <code>loge - 1;</code>
-                m<sup>2</sup>
-            </td>
-        </tr>
-
-        <tr>
-            <td class="gris">
-                <h2>Aquí provar tots els tipus d'enllaços</h2>
-
-                <a href="#menu">Tornar al menú</a> |
-                <a href="#taula">Tornar a la Taula A. Estructura</a> |
-                <a href="https://www.google.com">Google</a> |
-                <a href="https://www.calendar.google.com">Calendari</a>
-            </td>
-        </tr>
-
-        <tr>
-            <td class="taula-groga" rowspan="2">
-                <h2>Inserirem un altre taula</h2>
-
-                <p>Taula<br>Prova</p>
-
-                <table border="1" style="width:100px; margin:auto;">
+                <table border="1">
+                    <caption>Taula<br>Prova</caption>
                     <tr>
-                        <td>A</td>
+                        <td colspan="2">A</td>
                         <td rowspan="2">B</td>
                         <td rowspan="2">C</td>
                         <td>D</td>
                     </tr>
                     <tr>
-                        <td>E</td>
+                        <td colspan="2" rowspan="2">E</td>
                         <td rowspan="2">F</td>
                     </tr>
                     <tr>
-                        <td>H</td>
-                        <td>G</td>
-                        <td>I</td>
+                        <td colspan="2" rowspan="2">G</td>
                     </tr>
-                </table>
-            </td>
-
-            <td>
-                <table style="width:100%; border-spacing:2px;">
                     <tr>
-                        <td class="rosa">
-                            <h2>Exemple de llistes ordenades</h2>
-
-                            <ol>
-                                <li>Aplicacions Web</li>
-                                <li>Sistemes operatius en xarxa</li>
-                                <li>Seguretat</li>
-                                <li>Bases de dades</li>
-                            </ol>
-                        </td>
-
-                        <td class="verd">
-                            <h2>Exemple de llistes desordenades</h2>
-
-                            <ul>
-                                <li>Aplicacions Web</li>
-                                <li>Sistemes operatius en xarxa</li>
-                                <li>Seguretat</li>
-                                <li>Bases de dades</li>
-                            </ul>
-                        </td>
+                        <td>H</td>
+                        <td>I</td>
+                        <td>J</td>
                     </tr>
                 </table>
-            </td>
-        </tr>
+            </div>
 
-        <tr>
-            <td class="lila">
-                <h2>Imatge</h2>
+        </div>
 
-                <img src="imatge.jpg" alt="Imatge de codi font"
-                     width="220" height="85">
-            </td>
-        </tr>
+        <!-- PART DRETA -->
+        <div class="dreta">
 
-        <tr>
-            <td colspan="2" class="baix">
-                <h2>Aquí hi anirà el codi font</h2>
+            <div class="lletres">
+                <h3>Aquí provar tots els estils de lletres</h3>
+                <p>
+                    <b>Negreta</b>
+                    <i>Itàlica</i>
+                    <u>marcada</u>
+                    <em>Destacada</em>
+                    <q>Entre comes</q>
+                    <small>Lletra petita</small>
+                    <strong>Remarcada</strong>
+                    log<sub>e</sub> = 1; m<sup>2</sup>
+                </p>
+            </div>
 
-                <pre class="petita">function comprovar(){ if (document.f1.nom.value=="")(alert("Això no pot ser!"); return 0; }</pre>
-            </td>
-        </tr>
+            <div class="enllacos">
+                <h3>Aquí provar tots els tipus d'enllaços</h3>
+                <p>
+                    <a href="#" class="visitat">Tornar al menu </a> |
+                    <a href="#" class="visitat">Tornar a la Taula A. Estructura </a> |
+                    <a href="#">Google </a> |
+                    <a href="#">Calendari</a>
+                </p>
+            </div>
 
-    </table>
+            <div class="llistes">
+
+                <div class="ordenada">
+                    <h3>Exemple de llistes ordenades</h3>
+                    <ol>
+                        <li>Aplicacions Web</li>
+                        <li>Sistemes operatius en xarxa</li>
+                        <li>Seguretat</li>
+                        <li>Bases de dades</li>
+                    </ol>
+                </div>
+
+                <div class="desordenada">
+                    <h3>Exemple de llistes desordenades</h3>
+                    <ul>
+                        <li>Aplicacions Web</li>
+                        <li>Sistemes operatius en xarxa</li>
+                        <li>Seguretat</li>
+                        <li>Bases de dades</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="imatge">
+                <h3>Imatge</h3>
+                <div class="imatge-objecte"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CODI FONT -->
+    <div class="peu">
+        <h3>Aquí hi anirà el codi font</h3>
+        <p>function comprovar(){ if (document.fl.nom.value==""){alert("Això no potser!"); return 0;} }</p>
+    </div>
 
 </div>
 
->>>>>>> b27090d8f3ffe73f8da0ab9988924fb0d37fa26b
+<script>
+function comprovar(){ if (document.fl.nom.value==""){alert("Això no potser!"); return 0;} }
+</script>
+
 </body>
 </html>
